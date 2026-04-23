@@ -103,15 +103,7 @@ def retrieve_top_k(
 
 def compute_recall(retrieved: List[Dict], relevant_phrases: List[str]) -> float:
     """Recall of relevant phrases contained in retrieved chunks."""
-    if not relevant_phrases:
-        return 0.0
-    found = 0
-    lower_texts = [c["text"].lower() for c in retrieved]
-    for phrase in relevant_phrases:
-        lp = phrase.lower()
-        if any(lp in t for t in lower_texts):
-            found += 1
-    return found / len(relevant_phrases)
+    pass
 
 
 def compute_precision_recall_f1(
